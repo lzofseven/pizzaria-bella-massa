@@ -35,10 +35,8 @@
   .status{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.2)}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin:32px 16px}
   .cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--cream) 40%)}
-  .cta button{display:block;width:100%;max-width:720px;margin:0 auto;border:0;border-radius:99px;background:var(--red);color:#fff;font-size:1.1rem;font-weight:700;padding:16px;box-shadow:0 6px 18px rgba(179,38,30,.4);cursor:pointer;transition:transform .1s}
-  .cta button:active{transform:scale(.97)}
-  .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;font-size:.9rem;text-align:center;width:max-content;max-width:90%}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .cta a{display:block;text-align:center;text-decoration:none;width:100%;max-width:720px;margin:0 auto;border:0;border-radius:99px;background:var(--red);color:#fff;font-size:1.1rem;font-weight:700;padding:16px;box-shadow:0 6px 18px rgba(179,38,30,.4);cursor:pointer;transition:transform .1s}
+  .cta a:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -70,8 +68,7 @@
   <footer>Site de demonstração · Bella Massa é uma pizzaria fictícia.<br>Preços para pizza grande (8 fatias).</footer>
 </main>
 
-<div class="cta"><button id="order">Fazer pedido</button></div>
-<div class="toast" id="toast">Demonstração: o pedido não é enviado de verdade 🍕</div>
+<div class="cta"><a id="order" href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20Bella%20Massa!%20Quero%20fazer%20um%20pedido%20%F0%9F%8D%95%0A%0APizza%3A%20%0ATamanho%3A%20grande%20(8%20fatias)%0AEndere%C3%A7o%3A%20" target="_blank" rel="noopener">Fazer pedido</a></div>
 
 <script>
   // Destaca o dia atual e mostra se está aberto
@@ -82,12 +79,6 @@
   const open = d===0 ? (h>=17&&h<23) : d>=5 ? (h>=18) || h<0 : (h>=18&&h<23);
   const st = document.getElementById('status');
   st.textContent = open ? '🟢 Aberto agora' : '🔴 Fechado agora';
-
-  const toast = document.getElementById('toast');
-  document.getElementById('order').onclick = ()=>{
-    toast.classList.add('show');
-    setTimeout(()=>toast.classList.remove('show'),2800);
-  };
 </script>
 </body>
 </html>
