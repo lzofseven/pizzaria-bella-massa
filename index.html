@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b3261e">
+<title>Bella Massa – Pizzaria Artesanal</title>
+<style>
+  :root{
+    --red:#b3261e; --red-dark:#8c1c15; --cream:#fff8ee; --ink:#2b1d16;
+    --gold:#e8a33d; --green:#4a7c3a; --card:#fff; --muted:#7a6a60;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45;padding-bottom:90px}
+  header{background:linear-gradient(160deg,var(--red),var(--red-dark));color:#fff;text-align:center;padding:48px 20px 64px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:36px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
+  .logo{font-size:56px;display:block;margin-bottom:4px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:2.4rem;letter-spacing:.5px}
+  header p{opacity:.9;margin-top:6px}
+  main{max-width:720px;margin:0 auto;padding:0 16px}
+  h2{font-family:Georgia,serif;font-size:1.5rem;margin:24px 0 14px;color:var(--red-dark)}
+  .grid{display:grid;gap:14px}
+  @media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 4px 14px rgba(70,30,10,.08)}
+  .emoji{flex:none;width:64px;height:64px;border-radius:50%;background:#fde9c9;display:grid;place-items:center;font-size:32px}
+  .info{flex:1;min-width:0}
+  .info h3{font-size:1.05rem}
+  .info p{font-size:.85rem;color:var(--muted);margin-top:2px}
+  .price{font-weight:700;color:var(--red);white-space:nowrap;font-size:1.05rem}
+  .tag{display:inline-block;font-size:.7rem;background:var(--gold);color:#fff;border-radius:99px;padding:1px 8px;margin-left:4px;vertical-align:middle}
+  .hours{background:var(--card);border-radius:18px;padding:8px 18px;box-shadow:0 4px 14px rgba(70,30,10,.08)}
+  .hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e6d8c6}
+  .hours div:last-child{border:0}
+  .hours .today{font-weight:700;color:var(--red)}
+  .status{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.2)}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;margin:32px 16px}
+  .cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--cream) 40%)}
+  .cta button{display:block;width:100%;max-width:720px;margin:0 auto;border:0;border-radius:99px;background:var(--red);color:#fff;font-size:1.1rem;font-weight:700;padding:16px;box-shadow:0 6px 18px rgba(179,38,30,.4);cursor:pointer;transition:transform .1s}
+  .cta button:active{transform:scale(.97)}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;font-size:.9rem;text-align:center;width:max-content;max-width:90%}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">🍕</span>
+  <h1>Bella Massa</h1>
+  <p>Pizzas artesanais · Forno a lenha</p>
+  <span class="status" id="status"></span>
+</header>
+
+<main>
+  <h2>Nosso cardápio</h2>
+  <section class="grid">
+    <article class="card"><div class="emoji">🍅</div><div class="info"><h3>Margherita</h3><p>Molho de tomate, mussarela de búfala, manjericão fresco</p></div><div class="price">R$ 42</div></article>
+    <article class="card"><div class="emoji">🧀</div><div class="info"><h3>Quatro Queijos <span class="tag">top</span></h3><p>Mussarela, gorgonzola, parmesão e provolone</p></div><div class="price">R$ 54</div></article>
+    <article class="card"><div class="emoji">🌶️</div><div class="info"><h3>Calabresa Acebolada</h3><p>Calabresa artesanal, cebola roxa, azeitonas</p></div><div class="price">R$ 46</div></article>
+    <article class="card"><div class="emoji">🍄</div><div class="info"><h3>Funghi</h3><p>Mix de cogumelos, mussarela, alho e azeite trufado</p></div><div class="price">R$ 58</div></article>
+    <article class="card"><div class="emoji">🥓</div><div class="info"><h3>Bacon Crocante</h3><p>Bacon, mussarela, milho e cream cheese</p></div><div class="price">R$ 52</div></article>
+    <article class="card"><div class="emoji">🍫</div><div class="info"><h3>Chocolate com Morango</h3><p>Chocolate ao leite, morangos frescos (doce)</p></div><div class="price">R$ 50</div></article>
+  </section>
+
+  <h2>Horário de funcionamento</h2>
+  <section class="hours" id="hours">
+    <div data-d="1,2,3,4"><span>Segunda a quinta</span><span>18h – 23h</span></div>
+    <div data-d="5,6"><span>Sexta e sábado</span><span>18h – 00h</span></div>
+    <div data-d="0"><span>Domingo</span><span>17h – 23h</span></div>
+  </section>
+
+  <footer>Site de demonstração · Bella Massa é uma pizzaria fictícia.<br>Preços para pizza grande (8 fatias).</footer>
+</main>
+
+<div class="cta"><button id="order">Fazer pedido</button></div>
+<div class="toast" id="toast">Demonstração: o pedido não é enviado de verdade 🍕</div>
+
+<script>
+  // Destaca o dia atual e mostra se está aberto
+  const now = new Date(), d = now.getDay(), h = now.getHours();
+  document.querySelectorAll('#hours div').forEach(el=>{
+    if(el.dataset.d.split(',').map(Number).includes(d)) el.classList.add('today');
+  });
+  const open = d===0 ? (h>=17&&h<23) : d>=5 ? (h>=18) || h<0 : (h>=18&&h<23);
+  const st = document.getElementById('status');
+  st.textContent = open ? '🟢 Aberto agora' : '🔴 Fechado agora';
+
+  const toast = document.getElementById('toast');
+  document.getElementById('order').onclick = ()=>{
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'),2800);
+  };
+</script>
+</body>
+</html>
